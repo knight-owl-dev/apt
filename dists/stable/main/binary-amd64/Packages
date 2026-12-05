@@ -15,7 +15,7 @@ SHA1: 2784cabf9267eb3456b9a1c5b32afd0119f69019
 SHA256: 08b88104121d0dbb66a16a17d71de19e9b35b8687ebdee0042af9c54d36ebf54
 
 Package: ci-tools
-Version: 1.8.5
+Version: 1.8.6
 Section: 
 Priority: optional
 Architecture: amd64
@@ -24,9 +24,9 @@ Installed-Size: 48
 Depends: curl, jq
 Homepage: https://github.com/knight-owl-dev/devops
 Description: Org-developed linting tools from the ci-tools image
-Filename: pool/main/c/ci-tools/ci-tools_1.8.5_amd64.deb
-Size: 16654
-MD5sum: b2db22a8bdd4538360973074e1821073
-SHA1: 9dcb461334993a3f111dfb78a81aa7375d4a3b64
-SHA256: 390daf86407b71f1fad015b6b1486c0b6ee05f273ee773560bdcaceecb172e64
+Filename: pool/main/c/ci-tools/ci-tools_1.8.6_amd64.deb
+Size: 16656
+MD5sum: ef6350eaf8abf07c05e1b2b9f29a8c63
+SHA1: 40d1f9623db41e5973b7d0cdfc18b0e88c618896
+SHA256: 3342a7423962700acd3e9e0973661790457e2231156118a38a701a61c2f7dd35
 
