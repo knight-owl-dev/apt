@@ -7,7 +7,7 @@ on:
 jobs:
   lint:
     runs-on: ubuntu-26.04-arm
-    container: ghcr.io/knight-owl-dev/ci-tools:v1.8.5@sha256:81ba9a9b9257db0828c615754931a6d69571081f6240d184906b813b5f7fb21d
+    container: ghcr.io/knight-owl-dev/ci-tools:v1.8.6@sha256:23a3cfc77fa797b1addb2e97bb42e957b07fef058ea8cdee50a64ae1f0767522
 
     steps:
       - name: Checkout
@@ -18,7 +18,7 @@ jobs:
 
   validate:
     runs-on: ubuntu-26.04-arm
-    container: ghcr.io/knight-owl-dev/ci-tools:v1.8.5@sha256:81ba9a9b9257db0828c615754931a6d69571081f6240d184906b813b5f7fb21d
+    container: ghcr.io/knight-owl-dev/ci-tools:v1.8.6@sha256:23a3cfc77fa797b1addb2e97bb42e957b07fef058ea8cdee50a64ae1f0767522
 
     steps:
       - name: Checkout
