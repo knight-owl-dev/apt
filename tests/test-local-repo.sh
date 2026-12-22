@@ -101,9 +101,7 @@ for arch in "${ARCHS[@]}"; do
 
     # Check required fields
     for field in Package Version Architecture Filename Size MD5sum SHA1 SHA256; do
-      if echo "${block}" | grep -q "^${field}:"; then
-        : # Field exists
-      else
+      if ! grep -q "^${field}:" <<< "${block}"; then
         fail "Package ${pkg_name} missing field: ${field}"
       fi
     done
