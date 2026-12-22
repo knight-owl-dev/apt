@@ -58,6 +58,8 @@ Generate unsigned metadata locally using the update script:
 ./scripts/update-repo.sh keystone-cli:0.1.9 other-package:1.0.0
 ```
 
+"Latest" is the latest release's tag, or the package's entry in that release's `versions.json` when it has one: a monorepo release (devops) ships only the packages it rebuilt.
+
 Requirements: Bash 4+, `yq`, `gh` CLI, `dpkg-deb`, `curl`
 
 > **Note:** Local runs generate unsigned metadata for testing only. Do not commit these

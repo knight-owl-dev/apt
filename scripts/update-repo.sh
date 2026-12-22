@@ -48,6 +48,31 @@ require_yq || exit 1
 require_gh || exit 1
 require_dpkg || exit 1
 
+# Echo a package's latest version. A monorepo release (devops) ships only the
+# packages it rebuilt, so its versions.json, when present, outranks its tag.
+latest_version() {
+  local package="$1"
+  local repo="$2"
+  local release tag versions_url version
+
+  release=$(gh release view --repo "${repo}" --json tagName,assets \
+    --jq '[.tagName, ([.assets[] | select(.name == "versions.json") | .apiUrl] | first // "")] | @tsv') || return 1
+  IFS=$'\t' read -r tag versions_url <<< "${release}"
+
+  if [[ -z "${versions_url}" ]]; then
+    echo "${tag#v}"
+    return 0
+  fi
+
+  version=$(gh api -H 'Accept: application/octet-stream' "${versions_url}" \
+    --jq ".[\"${package}\"] // empty") || return 1
+  if [[ -z "${version}" ]]; then
+    echo "ERROR: versions.json of ${repo} ${tag} lists no ${package}" >&2
+    return 1
+  fi
+  echo "${version}"
+}
+
 # Fetch SHA256SUMS file from a GitHub release (if available)
 # Caches the result in ARTIFACTS_DIR to avoid re-downloading
 # Returns 0 if checksums file exists, 1 if not available
@@ -188,7 +213,7 @@ for package in "${UPDATE_PACKAGES[@]}"; do
     version="${VERSIONS[${package}]}"
   else
     echo "Fetching latest version for ${package}..."
-    version=$(gh release view --repo "${repo}" --json tagName -q '.tagName' | sed 's/^v//')
+    version=$(latest_version "${package}" "${repo}")
   fi
   VERSIONS["${package}"]="${version}"
   echo "Package ${package}: version ${version}"

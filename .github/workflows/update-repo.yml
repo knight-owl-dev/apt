@@ -22,7 +22,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-26.04-arm
-    container: ghcr.io/knight-owl-dev/ci-tools:v1.8.5@sha256:81ba9a9b9257db0828c615754931a6d69571081f6240d184906b813b5f7fb21d
+    container: ghcr.io/knight-owl-dev/ci-tools:v1.8.8@sha256:665be9be4e4a2434b8fedd404284ca8db2c110499f40b046e25cad5dcac5ef29
 
     steps:
       - name: Checkout apt repository
@@ -39,7 +39,7 @@ jobs:
       # infrastructure before git push (avoids intermittent 403 errors)
       - name: Generate GitHub App token
         id: app-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ vars.APP_CLIENT_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
